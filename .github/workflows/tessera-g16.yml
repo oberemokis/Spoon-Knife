@@ -1,0 +1,11 @@
+name: tessera-g16
+on:
+  pull_request:
+    branches: ['tessera-g16-live-**']
+permissions: {}
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test '${{ contains(github.event.pull_request.title, 'red') }}' = false
